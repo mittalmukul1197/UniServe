@@ -1,0 +1,52 @@
+create database  if not exists uniserve;
+use uniserve;
+
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    password VARCHAR(100),
+    role VARCHAR(20),
+    student_id VARCHAR(30),
+    course VARCHAR(50),
+    year INT,
+    employee_id VARCHAR(30),
+    designation VARCHAR(50)
+);
+
+CREATE TABLE menu_items (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100),
+    price DOUBLE,
+    category VARCHAR(50),
+    available BOOLEAN DEFAULT TRUE
+);
+
+CREATE TABLE orders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_id INT,
+    total_amount DOUBLE,
+    status VARCHAR(30),
+    token_number VARCHAR(50),
+    FOREIGN KEY (student_id) REFERENCES users(id)
+);
+
+CREATE TABLE order_items (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT,
+    menu_item_id INT,
+    quantity INT,
+    price DOUBLE,
+    FOREIGN KEY (order_id) REFERENCES orders(order_id),
+    FOREIGN KEY (menu_item_id) REFERENCES menu_items(id)
+);
+
+CREATE TABLE payments (
+    payment_id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT,
+    amount DOUBLE,
+    payment_method VARCHAR(30),
+    payment_status VARCHAR(30),
+    FOREIGN KEY (order_id) REFERENCES orders(order_id)
+);
+show tables;

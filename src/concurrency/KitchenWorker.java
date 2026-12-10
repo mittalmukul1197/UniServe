@@ -8,20 +8,14 @@ public class KitchenWorker implements Runnable {
 
     private KitchenQueue queue;
 
-    private OrderStatusNotifier notifier;
 
-    private String workerName;
 
     public KitchenWorker(
-            KitchenQueue queue,
-            OrderStatusNotifier notifier,
-            String workerName) {
+            KitchenQueue queue) {
 
         this.queue = queue;
 
-        this.notifier = notifier;
 
-        this.workerName = workerName;
 
     }
 
@@ -36,18 +30,13 @@ public class KitchenWorker implements Runnable {
                 break;
             }
 
-            System.out.println(
-                    workerName + " started Order: "
-                    + order.getOrderId()
-            );
+            
 
             order.setStatus(OrderStatus.ACCEPTED);
 
-            notifier.notifyStatusChanged();
 
             order.setStatus(OrderStatus.PREPARING);
 
-            notifier.notifyStatusChanged();
 
             try {
 
@@ -63,12 +52,8 @@ public class KitchenWorker implements Runnable {
 
             order.setStatus(OrderStatus.READY);
 
-            notifier.notifyStatusChanged();
 
-            System.out.println(
-                    workerName + " completed Order: "
-                    + order.getOrderId()
-            );
+          
 
         }
 

@@ -2,7 +2,6 @@ package console;
 
 import concurrency.KitchenQueue;
 import concurrency.KitchenWorker;
-import concurrency.OrderStatusNotifier;
 import model.Order;
 import repository.OrderRepository;
 
@@ -18,7 +17,8 @@ public class KitchenMenu {
     private boolean workersStarted = false;
 
     public KitchenMenu(KitchenQueue queue,
-                OrderRepository orderRepository,Scanner scanner) {
+                       OrderRepository orderRepository,
+                       Scanner scanner) {
 
         this.queue = queue;
         this.orderRepository = orderRepository;
@@ -31,14 +31,13 @@ public class KitchenMenu {
         if (workersStarted) {
             return;
         }
-
-        OrderStatusNotifier notifier = new OrderStatusNotifier();
-
+        
+        
         KitchenWorker worker1 =
-                new KitchenWorker(queue, notifier, "Worker 1");
+                new KitchenWorker(queue);
 
         KitchenWorker worker2 =
-                new KitchenWorker(queue, notifier, "Worker 2");
+                new KitchenWorker(queue);
 
         Thread t1 = new Thread(worker1);
         Thread t2 = new Thread(worker2);

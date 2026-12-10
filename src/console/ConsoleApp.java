@@ -57,10 +57,10 @@ public class ConsoleApp {
                 2025);
         userRepository.addUser(pstudent);
 
-        menuService.addFood("Veg Burger", 80, Category.FAST_FOOD);
-        menuService.addFood("Cold Coffee", 60, Category.BEVERAGES);
-        menuService.addFood("Pizza", 150, Category.FAST_FOOD);
-        menuService.addFood("Samosa", 20, Category.SNACKS);
+        // menuService.addFood("Veg Burger", 80, Category.FAST_FOOD);
+        // menuService.addFood("Cold Coffee", 60, Category.BEVERAGES);
+        // menuService.addFood("Pizza", 150, Category.FAST_FOOD);
+        // menuService.addFood("Samosa", 20, Category.SNACKS);
 
         int choice;
 
