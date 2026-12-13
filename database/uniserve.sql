@@ -62,10 +62,8 @@ VALUES
 INSERT INTO users
 (name, email, password, role, student_id, course, year)
 VALUES
-('Rahul Sharma', 'rahul@gmail.com', 'rahul123',
- 'STUDENT', 'ST101', 'CSE AIML', 2),
+('Rahul Sharma', 'rahul@gmail.com', 'rahul123','STUDENT', 'ST101', 'CSE AIML', 2),
 
-('Aman Verma', 'aman@gmail.com', 'aman123',
- 'STUDENT', 'ST102', 'CSE AIML', 2);
+('Aman Verma', 'aman@gmail.com', 'aman123','STUDENT', 'ST102', 'CSE AIML', 2);
 
 show tables;
