@@ -14,11 +14,12 @@ CREATE TABLE users (
     designation VARCHAR(50)
 );
 
+
 CREATE TABLE menu_items (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    name VARCHAR(100),
-    price DOUBLE,
-    category VARCHAR(50),
+    name VARCHAR(100) NOT NULL,
+    price DOUBLE NOT NULL,
+    category VARCHAR(50) NOT NULL,
     available BOOLEAN DEFAULT TRUE
 );
 
@@ -49,4 +50,22 @@ CREATE TABLE payments (
     payment_status VARCHAR(30),
     FOREIGN KEY (order_id) REFERENCES orders(order_id)
 );
+
+
+INSERT INTO menu_items(name, price, category, available)
+VALUES
+('Veg Burger', 80, 'FAST_FOOD', TRUE),
+('Cold Coffee', 60, 'BEVERAGES', TRUE),
+('Pizz', 150, 'FAST_FOOD',TRUE),
+('Samosa', 20, 'SNACKS', TRUE);
+
+INSERT INTO users
+(name, email, password, role, student_id, course, year)
+VALUES
+('Rahul Sharma', 'rahul@gmail.com', 'rahul123',
+ 'STUDENT', 'ST101', 'CSE AIML', 2),
+
+('Aman Verma', 'aman@gmail.com', 'aman123',
+ 'STUDENT', 'ST102', 'CSE AIML', 2);
+
 show tables;
