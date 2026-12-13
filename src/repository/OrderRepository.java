@@ -1,52 +1,192 @@
+
 package repository;
 
-import java.util.LinkedHashMap;
+import database.DBconnection;
+import model.*;
+import java.sql.*;
 import java.util.ArrayList;
-
-import model.Order;
 
 public class OrderRepository {
 
-    private LinkedHashMap<Integer, Order> orders;
+    public int createOrder(int studentId, double total) {
 
-    public OrderRepository() {
-        orders = new LinkedHashMap<Integer, Order>();
+        String sql = "INSERT INTO orders(student_id,total_amount,status,token_number) VALUES(?,?,?,?)";
+
+        try (Connection con = DBconnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setInt(1, studentId);
+            ps.setDouble(2, total);
+            ps.setString(3, "PLACED");
+            ps.setString(4, "PENDING");
+
+            ps.executeUpdate();
+
+            ResultSet rs = ps.getGeneratedKeys();
+
+            if (rs.next()) return rs.getInt(1);
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return -1;
     }
 
-    public void addOrder(Order order) {
-        orders.put(order.getOrderId(), order);
+    public void addOrderItems(int orderId, ArrayList<OrderItem> items) {
+
+        String sql = "INSERT INTO order_items(order_id,menu_item_id,quantity,price) VALUES(?,?,?,?)";
+
+        try (Connection con = DBconnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            for (OrderItem item : items) {
+
+                ps.setInt(1, orderId);
+                ps.setInt(2, item.getItem().getId());
+                ps.setInt(3, item.getQuantity());
+                ps.setDouble(4, item.getPrice());
+
+                ps.addBatch();
+            }
+
+            ps.executeBatch();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
-    public Order getOrder(int orderId) {
-        return orders.get(orderId);
+    public void updateToken(int orderId, String token) {
+
+        String sql = "UPDATE orders SET token_number=? WHERE order_id=?";
+
+        try (Connection con = DBconnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, token);
+            ps.setInt(2, orderId);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updateStatus(int orderId, String status) {
+
+        String sql = "UPDATE orders SET status=? WHERE order_id=?";
+
+        try (Connection con = DBconnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, status);
+            ps.setInt(2, orderId);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     public ArrayList<Order> getAllOrders() {
 
-        return new ArrayList<Order>(orders.values());
+        ArrayList<Order> orders = new ArrayList<>();
+
+        String sql = "SELECT * FROM orders ORDER BY order_id DESC";
+
+        try (Connection con = DBconnection.getConnection();
+             Statement st = con.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+
+            while (rs.next()) {
+                Order order = createOrderObject(con, rs);
+                orders.add(order);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return orders;
     }
 
     public ArrayList<Order> getOrdersByStudent(int studentId) {
 
-        ArrayList<Order> studentOrders = new ArrayList<Order>();
+        ArrayList<Order> orders = new ArrayList<>();
 
-        for (Order order : orders.values()) {
+        String sql = "SELECT * FROM orders WHERE student_id=? ORDER BY order_id DESC";
 
-            if (order.getStudentId() == studentId) {
-                studentOrders.add(order);
+        try (Connection con = DBconnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, studentId);
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                orders.add(createOrderObject(con, rs));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return orders;
+    }
+
+    private Order createOrderObject(Connection con, ResultSet rs)
+            throws SQLException {
+
+        int orderId = rs.getInt("order_id");
+
+        ArrayList<OrderItem> items = new ArrayList<>();
+
+        String itemSql =
+            "SELECT oi.quantity, oi.price, m.id, m.name, m.category, m.available " +
+            "FROM order_items oi JOIN menu_items m ON oi.menu_item_id=m.id " +
+            "WHERE oi.order_id=?";
+
+        try (PreparedStatement ps = con.prepareStatement(itemSql)) {
+
+            ps.setInt(1, orderId);
+
+            ResultSet itemRs = ps.executeQuery();
+
+            while (itemRs.next()) {
+
+                MenuItem menu = new MenuItem(
+                    itemRs.getInt("id"),
+                    itemRs.getString("name"),
+                    itemRs.getDouble("price"),
+                    Category.valueOf(itemRs.getString("category")),
+                    itemRs.getBoolean("available")
+                );
+
+                OrderItem item =
+                    new OrderItem(menu, itemRs.getInt("quantity"));
+
+                items.add(item);
             }
         }
 
-        return studentOrders;
-    }
+        String tokenText = rs.getString("token_number");
+        int tokenNumber = 0;
 
-    public boolean removeOrder(int orderId) {
-
-        if (orders.containsKey(orderId)) {
-            orders.remove(orderId);
-            return true;
+        if (tokenText != null && tokenText.startsWith("T")) {
+            tokenNumber = Integer.parseInt(tokenText.substring(1));
         }
 
-        return false;
+        DigitalToken token =
+            new DigitalToken(tokenNumber, orderId);
+
+        return new Order(
+            orderId,
+            rs.getInt("student_id"),
+            items,
+            rs.getDouble("total_amount"),
+            rs.getString("status"),
+            token
+        );
     }
 }
