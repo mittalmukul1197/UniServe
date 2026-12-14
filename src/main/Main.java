@@ -1,4 +1,3 @@
-
 package main;
 
 import java.sql.Connection;
@@ -10,8 +9,6 @@ public class Main {
 
     public static void main(String[] args) {
 
-        ConsoleApp app = new ConsoleApp();
-
         Connection con = DBconnection.getConnection();
 
         if (con == null) {
@@ -19,12 +16,15 @@ public class Main {
             return;
         }
 
+        System.out.println("Database Connected!");
+
         try {
             con.close();
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        app.startApplication();
 
+        ConsoleApp app = new ConsoleApp();
+        app.startApplication();
     }
 }

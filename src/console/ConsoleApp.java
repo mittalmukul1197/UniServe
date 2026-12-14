@@ -38,29 +38,6 @@ public class ConsoleApp {
                 orderRepository,
                 sc);
 
-        Staff staff = new Staff(
-                userRepository.generateId(),
-                "Canteen Manager",
-                "staff@gmail.com",
-                "1234",
-                "EMP101",
-                "Manager");
-        userRepository.addUser(staff);
-
-        Student pstudent = new Student(
-                userRepository.generateId(),
-                "student",
-                "student@gmail.com",
-                "student",
-                "101",
-                "CSE",
-                2025);
-        userRepository.addUser(pstudent);
-
-        // menuService.addFood("Veg Burger", 80, Category.FAST_FOOD);
-        // menuService.addFood("Cold Coffee", 60, Category.BEVERAGES);
-        // menuService.addFood("Pizza", 150, Category.FAST_FOOD);
-        // menuService.addFood("Samosa", 20, Category.SNACKS);
 
         int choice;
 
