@@ -111,6 +111,29 @@ public class OrderRepository {
         return orders;
     }
 
+    // NEW METHOD: Fetch only pending orders
+    public ArrayList<Order> getPendingOrders() {
+
+        ArrayList<Order> orders = new ArrayList<>();
+
+        String sql = "SELECT * FROM orders WHERE status = 'PLACED' ORDER BY order_id DESC";
+
+        try (Connection con = DBconnection.getConnection();
+             Statement st = con.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+
+            while (rs.next()) {
+                Order order = createOrderObject(con, rs);
+                orders.add(order);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return orders;
+    }
+
     public ArrayList<Order> getOrdersByStudent(int studentId) {
 
         ArrayList<Order> orders = new ArrayList<>();

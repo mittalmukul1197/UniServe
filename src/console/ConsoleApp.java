@@ -31,7 +31,7 @@ public class ConsoleApp {
 
         TrackingService trackingService = new TrackingService(orderRepository);
 
-        KitchenQueue kitchenQueue = new KitchenQueue();
+        KitchenQueue kitchenQueue = new KitchenQueue(orderRepository);
 
         KitchenMenu kitchenMenu = new KitchenMenu(
                 kitchenQueue,

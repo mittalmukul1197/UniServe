@@ -172,7 +172,7 @@ public class KitchenMenu {
         this.orderRepository = orderRepository;
         this.scanner = scanner;
         this.reportService = new ReportService();
-    }
+      }
 
     public void startWorkers() {
 

@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import model.Order;
+import repository.OrderRepository;
 
 public class KitchenQueue {
 
@@ -16,7 +17,13 @@ public class KitchenQueue {
     private List<Order> allOrders =
             new ArrayList<Order>();
 
-    public void  addOrder(Order order) {
+    private OrderRepository orderRepository;
+
+    public KitchenQueue(OrderRepository orderRepository) {
+        this.orderRepository = orderRepository;
+    }
+
+    public void addOrder(Order order) {
 
         try {
 
@@ -56,18 +63,21 @@ public class KitchenQueue {
 
         System.out.println("Incoming Orders:");
 
-        if (orderQueue.isEmpty()) {
+        List<Order> pendingOrders =
+                orderRepository.getPendingOrders();
+
+        if (pendingOrders.isEmpty()) {
 
             System.out.println("No pending orders.");
 
         } else {
 
-            for (Order order : orderQueue) {
+            for (Order order : pendingOrders) {
 
-                System.out.println("Order ID: " + order.getOrderId());
+                order.displayOrder();
+                System.out.println("-----------------------------");
 
             }
-
         }
     }
 

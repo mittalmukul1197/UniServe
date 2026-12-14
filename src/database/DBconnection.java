@@ -11,7 +11,7 @@ public class DBconnection {
 
     private static final String user = "root";
 
-    private static final String password = "Dbms1234????";
+    private static final String password = "Sanchit@9983";
 
     public static Connection getConnection() {
 
