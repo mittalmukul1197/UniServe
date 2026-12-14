@@ -20,11 +20,9 @@ public class Cart {
         for (CartItem cartItem : items) {
 
             if (cartItem.getItem().getId() == item.getId()) {
-
                 cartItem.setQuantity(
                     cartItem.getQuantity() + quantity
                 );
-
                 return;
             }
         }
@@ -38,7 +36,6 @@ public class Cart {
         for (int i = 0; i < items.size(); i++) {
 
             if (items.get(i).getItem().getId() == itemId) {
-
                 items.remove(i);
                 return true;
             }
@@ -52,7 +49,6 @@ public class Cart {
         double total = 0;
 
         for (CartItem item : items) {
-
             total = total + item.getSubTotal();
         }
 
@@ -70,7 +66,6 @@ public class Cart {
     public void displayCart() {
 
         if (items.isEmpty()) {
-
             System.out.println("Your cart is empty.");
             return;
         }
@@ -78,12 +73,7 @@ public class Cart {
         System.out.println("\n========== YOUR CART ==========");
 
         for (CartItem item : items) {
-
-            System.out.println(
-                item.getItem().getName()
-                + " x " + item.getQuantity()
-                + " = Rs. " + item.getSubTotal()
-            );
+            System.out.println(item.getItem().getName()+ " x " + item.getQuantity()+ " = Rs. " + item.getSubTotal());
         }
 
         System.out.println("-------------------------------");

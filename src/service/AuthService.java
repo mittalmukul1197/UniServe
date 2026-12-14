@@ -1,5 +1,4 @@
 package service;
-
 import model.Student;
 import model.User;
 import repository.UserRepository;
@@ -9,7 +8,6 @@ public class AuthService {
     private UserRepository userRepository;
 
     public AuthService(UserRepository userRepository) {
-
         this.userRepository = userRepository;
     }
 
@@ -24,6 +22,11 @@ public class AuthService {
         }
 
         int id = userRepository.generateId();
+
+        if (id == -1) {
+            System.out.println("Unable to generate user ID!");
+            return false;
+        }
 
         Student student = new Student(
                 id, name, email, password,
@@ -44,12 +47,10 @@ public class AuthService {
         if (user != null && user.verifyPassword(password)) {
 
             System.out.println("Login successful!");
-
             return user;
         }
 
         System.out.println("Invalid email or password!");
-
         return null;
     }
 }

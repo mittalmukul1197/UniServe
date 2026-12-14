@@ -6,26 +6,18 @@ import java.sql.SQLException;
 
 public class DBconnection {
 
-    private static final String url =
-            "jdbc:mysql://localhost:3306/uniserve";
-
+    private static final String url = "jdbc:mysql://localhost:3306/uniserve";
     private static final String user = "root";
 
     private static final String password = "Sanchit@9983";
 
     public static Connection getConnection() {
-
         Connection con = null;
 
         try {
-
-            con = DriverManager.getConnection(
-                    url, user, password);
-
-            System.out.println("Database Connected!");
+            con = DriverManager.getConnection(url, user, password);
 
         } catch (SQLException e) {
-
             System.out.println("Database Connection Failed!");
             e.printStackTrace();
         }

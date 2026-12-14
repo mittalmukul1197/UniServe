@@ -31,22 +31,21 @@ public class TrackingService {
         if (order == null) {
 
             throw new OrderNotFoundException(
-                "Order not found."
-            );
+                    "Order not found.");
         }
 
         order.setStatus(newStatus);
+        orderRepository.updateStatus(orderId, newStatus);
 
         String time = java.time.LocalDateTime.now().toString();
 
         OrderStatusHistory history = new OrderStatusHistory(
-            orderId,
-            newStatus,
-            time
-        );
+                orderId,
+                newStatus,
+                time);
 
         historyList.add(history);
-
+        orderRepository.addStatusHistory(history);
         System.out.println("Order status updated successfully.");
     }
 
@@ -58,20 +57,18 @@ public class TrackingService {
         if (order == null) {
 
             throw new OrderNotFoundException(
-                "Order not found."
-            );
+                    "Order not found.");
         }
 
         order.displayOrder();
 
         System.out.println("\n------- ORDER HISTORY -------");
+        ArrayList<OrderStatusHistory> history = orderRepository.getStatusHistory(orderId);
 
-        for (OrderStatusHistory history : historyList) {
-
-            if (history.getOrderId() == orderId) {
-                history.displayHistory();
-            }
+        for (OrderStatusHistory h : history) {
+            h.displayHistory();
         }
+
     }
 
     public ArrayList<OrderStatusHistory> getHistoryList() {

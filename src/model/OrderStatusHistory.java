@@ -7,9 +7,7 @@ public class OrderStatusHistory {
     private String status;
     private String updateTime;
 
-    public OrderStatusHistory(int orderId, String status,
-                              String updateTime) {
-
+    public OrderStatusHistory(int orderId, String status,String updateTime){
         this.orderId = orderId;
         this.status = status;
         this.updateTime = updateTime;

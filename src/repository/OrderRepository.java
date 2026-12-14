@@ -157,7 +157,27 @@ public class OrderRepository {
 
         return orders;
     }
+public Order getOrder(int orderId) {
 
+    String sql = "SELECT * FROM orders WHERE order_id = ?";
+
+    try (Connection con = DBconnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setInt(1, orderId);
+
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+            return createOrderObject(con, rs);
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return null;
+}
     private Order createOrderObject(Connection con, ResultSet rs)
             throws SQLException {
 
@@ -212,4 +232,49 @@ public class OrderRepository {
             token
         );
     }
+    public void addStatusHistory(OrderStatusHistory history) {
+
+    String sql = "INSERT INTO order_status_history(order_id, status, update_time) VALUES(?,?,?)";
+
+    try (Connection con = DBconnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setInt(1, history.getOrderId());
+        ps.setString(2, history.getStatus());
+        ps.setTimestamp(3, Timestamp.valueOf(history.getUpdateTime()));
+
+        ps.executeUpdate();
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+}
+public ArrayList<OrderStatusHistory> getStatusHistory(int orderId) {
+
+    ArrayList<OrderStatusHistory> historyList = new ArrayList<>();
+
+    String sql = "SELECT * FROM order_status_history WHERE order_id = ? ORDER BY history_id";
+
+    try (Connection con = DBconnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setInt(1, orderId);
+
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+
+            historyList.add(new OrderStatusHistory(
+                rs.getInt("order_id"),
+                rs.getString("status"),
+                rs.getTimestamp("update_time").toString()
+            ));
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return historyList;
+}
 }

@@ -51,7 +51,13 @@ CREATE TABLE payments (
     FOREIGN KEY (order_id) REFERENCES orders(order_id)
 );
 
-
+CREATE TABLE order_status_history (
+    history_id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    update_time DATETIME NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES orders(order_id)
+);
 INSERT INTO menu_items(name, price, category, available)
 VALUES
 ('Veg Burger', 80, 'FAST_FOOD', TRUE),
@@ -65,5 +71,7 @@ VALUES
 ('Rahul Sharma', 'rahul@gmail.com', 'rahul123','STUDENT', 'ST101', 'CSE AIML', 2),
 
 ('Aman Verma', 'aman@gmail.com', 'aman123','STUDENT', 'ST102', 'CSE AIML', 2);
+
+select * from users;
 
 show tables;

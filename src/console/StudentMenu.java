@@ -52,8 +52,8 @@ public class StudentMenu {
             System.out.println("4. Remove Item from Cart");
             System.out.println("5. Place Order and Pay");
             System.out.println("6. Track My Orders");
-            System.out.println("7. Logout");
-
+            System.out.println("7. View My Profile");
+            System.out.println("8. Logout");
             choice = readInt("Enter choice: ");
 
             switch (choice) {
@@ -154,6 +154,11 @@ public class StudentMenu {
 
                 case 7:
 
+                    System.out.println("\n===== MY PROFILE =====");
+                    student.displayDetails();
+                    break;
+                case 8:
+
                     System.out.println("Logging out...");
                     break;
 
@@ -163,7 +168,7 @@ public class StudentMenu {
 
             }
 
-        } while (choice != 7);
+        } while (choice != 8);
 
     }
 
