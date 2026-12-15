@@ -23,8 +23,6 @@ public class UserRepository {
             ps.setString(2, user.getName());
             ps.setString(3, user.getEmail());
 
-            // Store password using the existing User model
-            // (password hashing can be added separately)
             ps.setString(4, user.getPassword());
             ps.setString(5, user.getRole());
 
@@ -133,7 +131,26 @@ public class UserRepository {
         }
         return false;
     }
+public boolean studentIdExists(String studentId) {
+    String sql = "SELECT COUNT(*) FROM users WHERE student_id = ? AND role = 'STUDENT'";
 
+    try (Connection con = DBconnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setString(1, studentId);
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+            return rs.getInt(1) > 0;
+        }
+
+    } catch (SQLException e) {
+        System.out.println("Error checking student ID!");
+        e.printStackTrace();
+    }
+
+    return false;
+}
     public int generateId() {
 
         String sql = "SELECT COALESCE(MAX(id), 0) + 1 FROM users";

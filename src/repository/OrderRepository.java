@@ -111,7 +111,6 @@ public class OrderRepository {
         return orders;
     }
 
-    // NEW METHOD: Fetch only pending orders
     public ArrayList<Order> getPendingOrders() {
 
         ArrayList<Order> orders = new ArrayList<>();

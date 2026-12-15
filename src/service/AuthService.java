@@ -15,6 +15,8 @@ public class AuthService {
                                    String password, String studentId,
                                    String course, int year) {
 
+        email = email.trim();
+
         if (userRepository.emailExists(email)) {
 
             System.out.println("Email already registered!");

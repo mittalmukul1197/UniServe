@@ -38,7 +38,6 @@ public class ConsoleApp {
                 orderRepository,
                 sc);
 
-
         int choice;
 
         do {
@@ -55,36 +54,97 @@ public class ConsoleApp {
 
             choice = readInt("Enter your choice: ");
 
-            switch (choice) {
+            switch (choice) {                
 
-                case 1:
+case 1: 
+    String name;
 
-                    System.out.print("Enter name: ");
-                    String name = sc.nextLine();
+    do {
+        System.out.print("Enter name: ");
+        name = sc.nextLine().trim();
 
-                    System.out.print("Enter email: ");
-                    String email = sc.nextLine();
+        if (name.isEmpty()) {
+            System.out.println("Name cannot be empty. Try again.");
+        }
+    } while (name.isEmpty());
 
-                    System.out.print("Enter password: ");
-                    String password = sc.nextLine();
+    String email;
 
-                    System.out.print("Enter student ID: ");
-                    String studentId = sc.nextLine();
+    while (true) {
+        System.out.print("Enter Gmail: ");
+        email = sc.nextLine().trim();
 
-                    System.out.print("Enter course: ");
-                    String course = sc.nextLine();
+        if (!email.matches("^[A-Za-z0-9._%+-]+@gmail\\.com$")) {
+            System.out.println("Invalid Gmail. Use a valid @gmail.com format.");
+            continue;
+        }
 
-                    int year = readInt("Enter year: ");
+        if (userRepository.emailExists(email)) {
+            System.out.println("Gmail already registered. Try another.");
+            continue;
+        }
 
-                    authService.registerStudent(
-                            name,
-                            email,
-                            password,
-                            studentId,
-                            course,
-                            year);
+        break;
+    }
 
-                    break;
+    String password;
+
+    do {
+        System.out.print("Enter password (minimum 8 characters): ");
+        password = sc.nextLine();
+
+        if (password.length() < 8) {
+            System.out.println("Password must contain at least 8 characters.");
+        }
+    } while (password.length() < 8);
+
+    String studentId;
+
+    while (true) {
+        System.out.print("Enter student ID (e.g. ST001): ");
+        studentId = sc.nextLine().trim();
+
+        if (!studentId.matches("ST\\d{3}")) {
+            System.out.println("Invalid ID. Format must be ST followed by 3 digits.");
+            continue;
+        }
+
+        if (userRepository.studentIdExists(studentId)) {
+            System.out.println("Student ID already exists. Try another.");
+            continue;
+        }
+
+        break;
+    }
+
+    String course;
+
+    do {
+        System.out.print("Enter course: ");
+        course = sc.nextLine().trim();
+
+        if (course.isEmpty()) {
+            System.out.println("Course cannot be empty. Try again.");
+        }
+    } while (course.isEmpty());
+
+    int year;
+
+    while (true) {
+        year = readInt("Enter year (4 digits): ");
+
+        if (year >= 1000 && year <= 9999) {
+            break;
+        }
+
+        System.out.println("Year must contain exactly 4 digits. Try again.");
+    }
+
+    authService.registerStudent(
+        name, email, password, studentId, course, year
+    );
+
+    break;
 
                 case 2:
 

@@ -1,13 +1,12 @@
 create database  if not exists uniserve;
 use uniserve;
-
 CREATE TABLE users (
     id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(100),
     email VARCHAR(100) UNIQUE,
     password VARCHAR(100),
     role VARCHAR(20),
-    student_id VARCHAR(30),
+    student_id VARCHAR(30) unique,
     course VARCHAR(50),
     year INT,
     employee_id VARCHAR(30),
@@ -22,6 +21,7 @@ CREATE TABLE menu_items (
     category VARCHAR(50) NOT NULL,
     available BOOLEAN DEFAULT TRUE
 );
+
 
 CREATE TABLE orders (
     order_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -68,10 +68,14 @@ VALUES
 INSERT INTO users
 (name, email, password, role, student_id, course, year)
 VALUES
-('Rahul Sharma', 'rahul@gmail.com', 'rahul123','STUDENT', 'ST101', 'CSE AIML', 2),
+('student', 'student@gmail.com', 'student','STUDENT', 'ST101', 'CSE AIML', 2025),
+('Rahul Sharma', 'rahul@gmail.com', 'rahul123','STUDENT', 'ST102', 'CSE AIML', 2025),
+('Aman Verma', 'aman@gmail.com', 'aman123','STUDENT', 'ST103', 'CSE AIML', 2025);
 
-('Aman Verma', 'aman@gmail.com', 'aman123','STUDENT', 'ST102', 'CSE AIML', 2);
+Insert into users
+(name, email, password,employee_id,designation)
+values
+('Staff','staff@gmail.com',1234,'EMP101','Manager');
 
-select * from users;
 
 show tables;

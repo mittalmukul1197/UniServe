@@ -36,7 +36,6 @@ public class MenuRepository {
     }
 
 
-    // DISPLAY ALL FOOD ITEMS
     public ArrayList<MenuItem> getAllItems() {
 
         ArrayList<MenuItem> menuList = new ArrayList<>();
@@ -71,8 +70,6 @@ public class MenuRepository {
         return menuList;
     }
 
-
-    // FIND FOOD BY ID
     public MenuItem findById(int id) {
 
         String sql = "SELECT * FROM menu_items WHERE id = ?";
@@ -106,7 +103,6 @@ public class MenuRepository {
     }
 
 
-    // REMOVE FOOD
     public void removeItem(int id) {
 
         String sql = "DELETE FROM menu_items WHERE id = ?";
@@ -127,7 +123,6 @@ public class MenuRepository {
     }
 
 
-    // UPDATE FOOD PRICE
     public void updatePrice(int id, double price) {
 
         String sql = "UPDATE menu_items SET price = ? WHERE id = ?";

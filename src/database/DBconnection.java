@@ -9,7 +9,7 @@ public class DBconnection {
     private static final String url = "jdbc:mysql://localhost:3306/uniserve";
     private static final String user = "root";
 
-    private static final String password = "Sanchit@9983";
+    private static final String password = "Dbms1234????";
 
     public static Connection getConnection() {
         Connection con = null;
